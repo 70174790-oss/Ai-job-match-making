@@ -1,0 +1,7 @@
+# Ignore raw template archive & OS clutter (extracted assets are already in /assets)
+jobfinderportal-master.zip
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+node_modules/

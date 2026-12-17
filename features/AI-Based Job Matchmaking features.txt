@@ -1,0 +1,153 @@
+# **AI-Based Job Matchmaking Web App – Feature List**
+
+### **1. Job Seeker Features**
+
+1. User Registration
+2. Login / Logout
+3. Profile Management
+4. Resume Upload (PDF/DOCX)
+5. AI Resume Builder
+6. Career Preferences
+7. Skills Management
+8. Education Details
+9. Work Experience Management
+10. Profile Completion Score
+
+### **2. AI-Powered Features**
+
+11. AI Resume Parser
+12. AI Resume Analyzer
+13. AI Skill Extraction
+14. AI Job Matching
+15. Job Compatibility Percentage
+16. Semantic Job Matching
+17. Explainable AI Matching
+18. AI Job Recommendations
+19. AI Skill Gap Analysis
+20. AI Career Recommendations
+21. AI Resume Improvement Suggestions
+22. AI Cover Letter Generator
+23. AI Career Chatbot
+24. AI Interview Preparation
+25. AI Interview Evaluation
+26. AI Career Path Prediction
+27. AI Salary Prediction
+28. AI Job Description Analysis
+29. AI Personalized Learning Roadmap
+30. AI Conversational Job Search
+
+### **3. Job Search Features**
+
+31. Search Jobs
+32. Advanced Job Filters
+33. Location-Based Job Search
+34. Remote Job Search
+35. Hybrid Job Search
+36. Full-Time Job Filter
+37. Part-Time Job Filter
+38. Internship Filter
+39. Job Details Page
+40. Save Jobs
+41. Recently Viewed Jobs
+42. Similar Job Recommendations
+43. Job Alerts
+44. Salary Range Filter
+45. Experience Level Filter
+
+### **4. Job Application Features**
+
+46. Apply for Jobs
+47. Application Tracking
+48. Application Status
+49. Withdraw Application
+50. Application History
+51. Interview Notifications
+52. Interview Scheduling
+53. Application Dashboard
+54. Shortlisted Jobs
+
+### **5. Recruiter / Employer Features**
+
+55. Recruiter Registration
+56. Recruiter Login
+57. Company Profile Management
+58. Post New Jobs
+59. Edit Job Postings
+60. Delete Job Postings
+61. View Applicants
+62. AI Candidate Matching
+63. AI Candidate Ranking
+64. Candidate Profile Viewing
+65. Resume Download
+66. Shortlist Candidates
+67. Reject Candidates
+68. Candidate Search
+69. Interview Management
+70. Candidate Messaging
+71. Recruitment Analytics
+
+### **6. Admin Dashboard Features**
+
+72. Admin Login
+73. User Management
+74. Recruiter Management
+75. Job Management
+76. Application Monitoring
+77. Fake Job Detection
+78. User Reports Management
+79. Platform Analytics
+80. AI Usage Monitoring
+81. System Settings
+82. Account Suspension
+83. Feedback Management
+
+### **7. Advanced AI Features**
+
+84. AI Mock Interview
+85. AI Voice Interview
+86. AI Facial Expression Analysis (optional, with consent and appropriate safeguards)
+87. AI Communication Skills Evaluation
+88. AI Technical Interview Questions
+89. AI Job Market Analysis
+90. AI Career Growth Prediction
+91. AI Skill Demand Prediction
+92. AI Fraudulent Job Detection
+93. AI Resume-to-Job Tailoring
+94. AI Candidate Personality Questionnaire (optional, not used as a hiring filter)
+95. AI Career Progress Tracker
+
+### **8. Notifications and Communication**
+
+96. Email Notifications
+97. In-App Notifications
+98. Job Match Alerts
+99. Application Status Notifications
+100. Interview Reminders
+101. Recruiter-Candidate Messaging
+102. New Job Notifications
+103. Interview Invitation Notifications
+
+### **9. Security and Privacy**
+
+104. Secure Authentication
+105. Password Encryption
+106. Role-Based Access Control
+107. Secure Resume Storage
+108. User Data Privacy
+109. Account Deletion
+110. Report and Block Users
+111. Data Access Permissions
+112. Consent Management
+
+### **10. Additional Features**
+
+113. Dark / Light Mode
+114. Responsive Design
+115. Multi-Language Support
+116. Feedback and Reviews
+117. Help and Support
+118. FAQ Section
+119. Contact Us
+120. Subscription Plans
+121. Premium Features
+122. Platform Usage Statistics

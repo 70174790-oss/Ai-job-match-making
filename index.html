@@ -1,0 +1,308 @@
+<!doctype html>
+<html class="no-js" lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <title>SkillMatch AI — Explainable AI Job Matchmaking Platform</title>
+  <meta name="description" content="AI-powered job matchmaking portal with explainable compatibility scoring, 1,000-profile talent analytics, resume parsing, mock interviews, recruiter hub, and admin safety guard.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="shortcut icon" type="image/x-icon" href="assets/img/favicon.ico">
+
+  <!-- Template CSS -->
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/flaticon.css">
+  <link rel="stylesheet" href="assets/css/fontawesome-all.min.css">
+  <link rel="stylesheet" href="assets/css/themify-icons.css">
+  <link rel="stylesheet" href="assets/css/animate.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <!-- SkillMatch AI Theme & Extension CSS -->
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+  <!-- Top Utility Bar: Unrestricted Mode, Role Switcher, Theme, Multi-Language, Notifications -->
+  <div class="sm-top-utility">
+    <div class="container">
+      <div class="sm-utility-inner">
+        <div class="d-flex align-items-center flex-wrap" style="gap:10px;">
+          <span class="sm-open-pill">
+            <i class="fas fa-unlock-alt"></i>
+            <span data-i18n="unrestricted_badge">Open Access Mode — All AI & Recruiter Features Unlocked</span>
+          </span>
+          <div class="sm-role-switcher" aria-label="Switch Role">
+            <button type="button" class="sm-role-btn active" data-role-switch="seeker">Job Seeker</button>
+            <button type="button" class="sm-role-btn" data-role-switch="recruiter">Recruiter</button>
+            <button type="button" class="sm-role-btn" data-role-switch="admin">Admin</button>
+          </div>
+        </div>
+        <div class="sm-utility-controls">
+          <span id="sm-active-user-pill" style="color:#dbe4ff;font-weight:600;"></span>
+          <select id="sm-lang-select" class="sm-lang-select" aria-label="Language">
+            <option value="en">EN - English</option>
+            <option value="ur">UR - اردو</option>
+            <option value="ar">AR - العربية</option>
+          </select>
+          <button type="button" id="sm-theme-toggle" class="sm-icon-btn" title="Toggle Dark/Light Mode">
+            <i class="fas fa-moon"></i> <span>Dark</span>
+          </button>
+          <button type="button" id="sm-notif-btn" class="sm-icon-btn" title="In-App & Email Notifications">
+            <i class="fas fa-bell"></i> Alerts <span id="sm-notif-count" class="sm-notif-badge">0</span>
+          </button>
+          <button type="button" id="sm-privacy-btn" class="sm-icon-btn" title="Privacy & Consent Center">
+            <i class="fas fa-shield-alt"></i> Privacy
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Maintenance / Global Admin Banner (configurable in Admin Settings) -->
+  <div id="sm-global-banner" style="display:none;background:#fb246a;color:#fff;text-align:center;padding:6px 12px;font-size:13px;font-weight:600;"></div>
+
+  <!-- Template Header Start -->
+  <header>
+    <div class="header-area">
+      <div class="headder-top header-sticky">
+        <div class="container">
+          <div class="row align-items-center">
+            <div class="col-lg-2 col-md-4 col-7">
+              <div class="logo">
+                <a href="#/home" class="sm-brand-link">
+                  <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect width="40" height="40" rx="10" fill="#1f2b7b"/>
+                    <path d="M11 26L18 14L23 21L29 12" stroke="#fb246a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="29" cy="12" r="3" fill="#ffffff"/>
+                  </svg>
+                  <div class="sm-brand-text" style="font-size:19px;">
+                    SkillMatch<span>AI</span>
+                    <span class="sm-brand-sub">1,000+ Talent Engine</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+            <div class="col-lg-10 col-md-8 col-5">
+              <div class="menu-wrapper">
+                <div class="main-menu">
+                  <nav class="d-none d-lg-block">
+                    <ul id="navigation">
+                      <li><a href="#/home" data-route="home" data-i18n="nav_home">Home</a></li>
+                      <li><a href="#/jobs" data-route="jobs" data-i18n="nav_jobs">Find Jobs</a></li>
+                      <li><a href="#/seeker" data-route="seeker" data-i18n="nav_seeker">Seeker Hub</a></li>
+                      <li><a href="#/ai-studio" data-route="ai-studio" data-i18n="nav_ai">AI Studio</a></li>
+                      <li><a href="#/recruiter" data-route="recruiter" data-i18n="nav_recruiter">Recruiter Hub</a></li>
+                      <li><a href="#/admin" data-route="admin" data-i18n="nav_admin">Admin</a></li>
+                      <li><a href="#/support" data-route="support" data-i18n="nav_support">Support</a></li>
+                    </ul>
+                  </nav>
+                </div>
+                <div class="header-btn d-none f-right d-lg-block" id="sm-auth-header-btns">
+                  <button type="button" class="btn head-btn1" onclick="SkillMatchExtras.openAuthModal('register')" data-i18n="btn_register">Register</button>
+                  <button type="button" class="btn head-btn2" onclick="SkillMatchExtras.openAuthModal('login')" data-i18n="btn_login">Login</button>
+                </div>
+                <div class="d-lg-none text-right">
+                  <button type="button" class="sm-btn-primary sm-btn-sm" onclick="SkillMatchExtras.openAuthModal('login')">Account</button>
+                </div>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="sm-mobile-nav-bar" id="sm-mobile-nav">
+                <a href="#/home" class="sm-mobile-pill" data-route="home">Home</a>
+                <a href="#/jobs" class="sm-mobile-pill" data-route="jobs">Find Jobs</a>
+                <a href="#/seeker" class="sm-mobile-pill" data-route="seeker">Seeker Hub</a>
+                <a href="#/ai-studio" class="sm-mobile-pill" data-route="ai-studio">AI Studio</a>
+                <a href="#/recruiter" class="sm-mobile-pill" data-route="recruiter">Recruiter</a>
+                <a href="#/admin" class="sm-mobile-pill" data-route="admin">Admin</a>
+                <a href="#/support" class="sm-mobile-pill" data-route="support">Support</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <!-- Template Header End -->
+
+  <!-- Dynamic Application Content Mount -->
+  <main id="app-main"></main>
+
+  <!-- Template Footer Start -->
+  <footer>
+    <div class="footer-area footer-bg footer-padding">
+      <div class="container">
+        <div class="row d-flex justify-content-between">
+          <div class="col-xl-3 col-lg-3 col-md-4 col-sm-6">
+            <div class="single-footer-caption mb-50">
+              <div class="footer-tittle">
+                <h4>About SkillMatch AI</h4>
+                <div class="footer-pera">
+                  <p>Explainable AI-powered job matchmaking platform integrating 1,000+ synthetic candidate profiles, instant resume parsing, mock interviews, and zero-restriction access.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-3 col-lg-3 col-md-4 col-sm-5">
+            <div class="single-footer-caption mb-50">
+              <div class="footer-tittle">
+                <h4>Hub & Contact</h4>
+                <ul>
+                  <li><p>Tech Park, Lahore &bull; Islamabad &bull; Karachi</p></li>
+                  <li><a href="#/support?tab=contact">Phone: +92 42 555 0190</a></li>
+                  <li><a href="#/support?tab=contact">Email: support@skillmatch.example.com</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-3 col-lg-3 col-md-4 col-sm-5">
+            <div class="single-footer-caption mb-50">
+              <div class="footer-tittle">
+                <h4>Platform Modules</h4>
+                <ul>
+                  <li><a href="#/jobs">AI Job Discovery</a></li>
+                  <li><a href="#/ai-studio">AI Resume & Interview Studio</a></li>
+                  <li><a href="#/recruiter">1,000-Candidate Recruiter Hub</a></li>
+                  <li><a href="#/admin">Admin & Fraud Guard</a></li>
+                  <li><a href="#/support?tab=faq">FAQ, Plans & Privacy</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-3 col-lg-3 col-md-4 col-sm-5">
+            <div class="single-footer-caption mb-50">
+              <div class="footer-tittle">
+                <h4>Instant Job Alerts</h4>
+                <div class="footer-pera footer-pera2">
+                  <p>Subscribe locally to receive simulated AI job-match email previews in your Outbox.</p>
+                </div>
+                <div class="footer-form">
+                  <form id="sm-footer-newsletter" class="subscribe_form relative mail_part">
+                    <input type="email" id="sm-footer-email" placeholder="Email Address" required>
+                    <div class="form-icon">
+                      <button type="submit" class="email_icon newsletter-submit button-contactForm"><img src="assets/img/icon/form.png" alt="Subscribe"></button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Platform Stats Row -->
+        <div class="row footer-wejed justify-content-between" id="sm-footer-stats">
+          <div class="col-xl-3 col-lg-3 col-md-4 col-sm-6">
+            <div class="footer-logo mb-20">
+              <a href="#/home" class="sm-brand-link">
+                <div class="sm-brand-text" style="color:#fff;">SkillMatch<span>AI</span></div>
+              </a>
+            </div>
+          </div>
+          <div class="col-xl-3 col-lg-3 col-md-4 col-sm-5">
+            <div class="footer-tittle-bottom">
+              <span id="ft-stat-candidates">1,000</span>
+              <p>Candidate Profiles Indexed</p>
+            </div>
+          </div>
+          <div class="col-xl-3 col-lg-3 col-md-4 col-sm-5">
+            <div class="footer-tittle-bottom">
+              <span id="ft-stat-jobs">24</span>
+              <p>Live AI-Scored Jobs</p>
+            </div>
+          </div>
+          <div class="col-xl-3 col-lg-3 col-md-4 col-sm-5">
+            <div class="footer-tittle-bottom">
+              <span id="ft-stat-ai">2,666+</span>
+              <p>AI Analyses Executed</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom-area footer-bg">
+      <div class="container">
+        <div class="footer-border">
+          <div class="row d-flex justify-content-between align-items-center">
+            <div class="col-xl-10 col-lg-10">
+              <div class="footer-copy-right">
+                <p>
+                  SkillMatch AI &mdash; Synthetic dataset profiles are fictional (example.com) for development &amp; demo use. |
+                  Design based on JobFinder template made with <i class="fa fa-heart" aria-hidden="true"></i> by <a href="https://colorlib.com" target="_blank" rel="noopener">Colorlib</a> (CC BY 3.0).
+                </p>
+              </div>
+            </div>
+            <div class="col-xl-2 col-lg-2">
+              <div class="footer-social f-right">
+                <a href="#/support?tab=plans" title="Plans (Unlocked)"><i class="fas fa-crown"></i></a>
+                <a href="#/support?tab=privacy" title="Privacy & Consent"><i class="fas fa-shield-alt"></i></a>
+                <a href="#/ai-studio" title="AI Studio"><i class="fas fa-robot"></i></a>
+                <a href="#/support?tab=contact" title="Contact Us"><i class="fas fa-envelope"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- Template Footer End -->
+
+  <!-- Global Modal Backdrop -->
+  <div id="sm-modal-backdrop" class="sm-modal-backdrop" role="dialog" aria-modal="true">
+    <div id="sm-modal-content" class="sm-modal"></div>
+  </div>
+
+  <!-- Floating AI Career Copilot (#23) -->
+  <button type="button" id="sm-copilot-fab" class="sm-copilot-fab">
+    <i class="fas fa-robot"></i> AI Career Copilot
+  </button>
+  <div id="sm-copilot-drawer" class="sm-copilot-drawer">
+    <div class="sm-copilot-head">
+      <div>
+        <strong><i class="fas fa-robot"></i> SkillMatch AI Copilot</strong>
+        <div style="font-size:11px;opacity:0.9;">Personalized Matches &bull; Salary &bull; Gaps</div>
+      </div>
+      <button type="button" id="sm-copilot-close" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer;">&times;</button>
+    </div>
+    <div id="sm-copilot-body" class="sm-copilot-body"></div>
+    <div style="padding:8px 12px;border-top:1px solid var(--sm-border);background:var(--sm-surface-alt);">
+      <div class="d-flex flex-wrap mb-2" style="gap:4px;">
+        <button type="button" class="sm-chip-btn sm-copilot-prompt" data-q="What jobs match my profile best?">Top Matches</button>
+        <button type="button" class="sm-chip-btn sm-copilot-prompt" data-q="What is my expected salary?">Salary Est.</button>
+        <button type="button" class="sm-chip-btn sm-copilot-prompt" data-q="Analyze my skill gaps">Skill Gaps</button>
+        <button type="button" class="sm-chip-btn sm-copilot-prompt" data-q="Score my resume">Resume Score</button>
+      </div>
+      <form id="sm-copilot-form" class="d-flex" style="gap:6px;">
+        <input type="text" id="sm-copilot-input" class="sm-input" placeholder="Ask AI anything about jobs or your career...">
+        <button type="submit" class="sm-btn-primary sm-btn-sm"><i class="fas fa-paper-plane"></i></button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="sm-toast-stack" class="sm-toast-stack"></div>
+
+  <!-- Scripts -->
+  <script src="assets/js/vendor/jquery-1.12.4.min.js"></script>
+  <script src="assets/js/popper.min.js"></script>
+  <script src="assets/js/bootstrap.min.js"></script>
+
+  <!-- Data Layer (1,000 PDF Candidates + Seed Jobs) -->
+  <script src="data/candidates.js"></script>
+  <script src="data/jobs-seed.js"></script>
+
+  <!-- Core Modules -->
+  <script src="js/i18n.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/resume-files.js"></script>
+  <script src="js/ai-engine.js"></script>
+
+  <!-- Feature Views -->
+  <script src="js/views-public.js"></script>
+  <script src="js/views-seeker.js"></script>
+  <script src="js/views-ai.js"></script>
+  <script src="js/views-recruiter.js"></script>
+  <script src="js/views-admin.js"></script>
+  <script src="js/views-extras.js"></script>
+
+  <!-- App Router & Bootstrap -->
+  <script src="js/app.js"></script>
+</body>
+</html>
